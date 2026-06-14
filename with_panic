@@ -1,0 +1,51 @@
+package main
+
+import (
+	"fmt"
+)
+
+func test(i interface{}) (v float64) {
+	if v, ok := i.(float64); ok {
+		v = i.(float64)
+		return v
+	} else {
+		panic(fmt.Sprintf("value=%v: %T", i, i))
+	}
+}
+
+func oper_test(i interface{}) string {
+	if c, ok := i.(string); ok {
+		c = i.(string)
+		return c
+	} else {
+		panic("неизвестная операция")
+	}
+}
+func calculate(a, b float64, c string) { // переписал
+	var res float64
+	switch c {
+	case "+":
+		res = a + b
+		fmt.Printf("%.4f", res)
+	case "-":
+		res = a - b
+		fmt.Printf("%.4f", res)
+	case "*":
+		res = a * b
+		fmt.Printf("%.4f", res)
+	case "/":
+		res = a / b
+		fmt.Printf("%.4f", res)
+	default:
+		fmt.Println("неизвестная операция")
+	}
+}
+
+func main() {
+	value1, value2, operation := readTask() // эта функция не видна, но она возвращает какие-то 3 значения типа пустой интерфейс
+	a := test(value1)
+	b := test(value2)
+	c := oper_test(operation)
+	calculate(a, b, c)
+
+}
